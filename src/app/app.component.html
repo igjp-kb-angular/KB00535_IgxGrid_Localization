@@ -1,0 +1,26 @@
+<div style="width: 100vw; height: 100vh;">
+  <!-- locale に「ja-JP」をセット -->
+  <igx-grid [locale]="'ja-JP'"
+            [data]="data"
+            [displayDensity]="'compact'"
+            [allowFiltering]="true"
+            [filterMode]="'excelStyleFilter'"
+            [rowSelectable]="true"
+            [showToolbar]="true"
+            [columnHiding]="true">
+    <igx-column *ngFor="let column of columns"
+                [field]="column.field"
+                [header]="column.header"
+                [dataType]="column.dataType"
+                [width]="column.width"
+                [editable]="column.editable"
+                [filterable]="column.filterable"
+                [groupable]="column.groupable"
+                [hasSummary]="column.hasSummary"
+                [movable]="column.movable"
+                [pinned]="column.pinned"
+                [resizable]="column.resizable"
+                [sortable]="column.sortable">
+    </igx-column>
+  </igx-grid>
+</div>
