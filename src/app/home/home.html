@@ -1,0 +1,37 @@
+<div style="width: 100vw; height: 100vh">
+  <!-- locale に「ja-JP」をセット -->
+  <igx-grid
+    locale="ja-JP"
+    primaryKey="id"
+    [data]="data()"
+    [autoGenerate]="false"
+    [allowFiltering]="true"
+    filterMode="excelStyleFilter"
+    rowSelection="multiple"
+    [moving]="true"
+    height="100%"
+    width="100%"
+    style="--ig-size: var(--ig-size-small)"
+  >
+    <igx-grid-toolbar>
+      <igx-grid-toolbar-actions>
+        <igx-grid-toolbar-hiding></igx-grid-toolbar-hiding>
+      </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+    @for (column of columns; track column.field) {
+      <igx-column
+        [field]="column.field"
+        [header]="column.header"
+        [dataType]="column.dataType"
+        [width]="column.width + 'px'"
+        [editable]="column.editable"
+        [filterable]="column.filterable"
+        [groupable]="column.groupable"
+        [hasSummary]="column.hasSummary"
+        [pinned]="column.pinned"
+        [resizable]="column.resizable"
+        [sortable]="column.sortable"
+      ></igx-column>
+    }
+  </igx-grid>
+</div>
